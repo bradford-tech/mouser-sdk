@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.0.4](https://github.com/bradford-tech/mouser-sdk/compare/mouser-sdk-v0.0.3...mouser-sdk-v0.0.4) (2026-12-10)
+
+
+### Bug Fixes
+
+* **spec:** update Mouser OpenAPI spec ([#13](https://github.com/bradford-tech/mouser-sdk/issues/13)) ([7c88ba9](https://github.com/bradford-tech/mouser-sdk/commit/7c88ba96899c861c9d56e99175b44bd9e3b4cb31))
+
 ## [0.0.3](https://github.com/bradford-tech/mouser-sdk/compare/mouser-sdk-v0.0.2...mouser-sdk-v0.0.3) (2026-11-08)
 
 
