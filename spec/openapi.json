@@ -1386,7 +1386,7 @@
           {
             "name": "apiKey",
             "in": "query",
-            "required": true,
+            "required": false,
             "schema": {
               "type": "string"
             }
@@ -1470,7 +1470,7 @@
           {
             "name": "apiKey",
             "in": "query",
-            "required": true,
+            "required": false,
             "schema": {
               "type": "string"
             }
@@ -1554,7 +1554,7 @@
           {
             "name": "apiKey",
             "in": "query",
-            "required": true,
+            "required": false,
             "schema": {
               "type": "string"
             }
@@ -1630,7 +1630,7 @@
           {
             "name": "apiKey",
             "in": "query",
-            "required": true,
+            "required": false,
             "schema": {
               "type": "string"
             }
@@ -1706,7 +1706,7 @@
           {
             "name": "apiKey",
             "in": "query",
-            "required": true,
+            "required": false,
             "schema": {
               "type": "string"
             }
