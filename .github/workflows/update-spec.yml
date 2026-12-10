@@ -23,7 +23,7 @@ jobs:
       # holds them until someone with write access approves. Pushes from an
       # installed GitHub App aren't held, so `ci` starts on its own. Token is
       # scoped to this repo and to the permissions create-pull-request needs.
-      - uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         id: app-token
         with:
           client-id: ${{ secrets.BRADFORDBOT_CLIENT_ID }}
@@ -34,7 +34,7 @@ jobs:
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: lts/*
           cache: npm
@@ -91,7 +91,7 @@ jobs:
       - name: Generate API changelog
         id: changelog
         if: steps.snapshot.outputs.has_previous == 'true'
-        uses: oasdiff/oasdiff-action/changelog@8a211b41745fcecdfa4a86531ffbf08934fb14f6 # v0.1.23
+        uses: oasdiff/oasdiff-action/changelog@4f50425ca28af94d3ece0bd23d5a59bc321eacd8 # v0.2.4
         with:
           base: .previous-spec.json
           revision: spec/openapi.json
@@ -104,7 +104,7 @@ jobs:
       - name: Detect breaking changes
         id: breaking
         if: steps.snapshot.outputs.has_previous == 'true'
-        uses: oasdiff/oasdiff-action/breaking@8a211b41745fcecdfa4a86531ffbf08934fb14f6 # v0.1.23
+        uses: oasdiff/oasdiff-action/breaking@4f50425ca28af94d3ece0bd23d5a59bc321eacd8 # v0.2.4
         with:
           base: .previous-spec.json
           revision: spec/openapi.json
