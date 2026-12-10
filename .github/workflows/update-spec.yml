@@ -124,6 +124,28 @@ jobs:
           if [ "$GENERATE_OUTCOME" = "failure" ] && grep -q 'Unknown Mouser operationId' "$RUNNER_TEMP/generate.log"; then
             NEEDS_RENAME=true
           fi
+
+          # oasdiff's `breaking` output is never empty: with nothing breaking
+          # it is the literal text "No breaking changes".
+          case "$BREAKING" in
+            '' | 'No breaking changes'*) HAS_BREAKING=false ;;
+            *) HAS_BREAKING=true ;;
+          esac
+
+          # Only dist/ (built from src/) is published, so a spec change that
+          # leaves the generated client identical ships nothing. Title it
+          # `chore` so release-please doesn't cut a release for it. A failed
+          # generation stays `fix`: the client was restored, not proven equal.
+          CLIENT_CHANGED=false
+          if [ -n "$(git status --porcelain -- src/client)" ]; then
+            CLIENT_CHANGED=true
+          fi
+          if [ "$GENERATE_OUTCOME" = "success" ] && [ "$CLIENT_CHANGED" = "false" ]; then
+            echo 'PR_TITLE=chore(spec): sync Mouser OpenAPI spec' >> "$GITHUB_ENV"
+          else
+            echo 'PR_TITLE=fix(spec): update Mouser OpenAPI spec' >> "$GITHUB_ENV"
+          fi
+
           # shellcheck disable=SC2016 # backticks below are literal Markdown
           {
             echo 'PR_BODY<<EOF_9f3a7b2c'
@@ -155,8 +177,12 @@ jobs:
             echo ''
             if [ "$GENERATE_OUTCOME" = "failure" ]; then
               echo 'This PR updates `spec/` (V1 and V2 converted to OpenAPI 3.0, merged into `spec/openapi.json`).'
-            else
+            elif [ "$CLIENT_CHANGED" = "true" ]; then
               echo 'This PR updates `spec/` (V1 and V2 converted to OpenAPI 3.0, merged into `spec/openapi.json`) and regenerates the client in `src/client`.'
+            else
+              echo 'This PR updates `spec/` (V1 and V2 converted to OpenAPI 3.0, merged into `spec/openapi.json`).'
+              echo ''
+              echo '**No SDK change.** The regenerated client in `src/client` is identical, so the published package is unaffected.'
             fi
             echo ''
             if [ "$LINT_OUTCOME" = "success" ]; then
@@ -164,7 +190,7 @@ jobs:
             else
               echo '**Spec validation:** Failed — review lint output in the [workflow run](https://github.com/bradford-tech/mouser-sdk/actions).'
             fi
-            if [ -n "$BREAKING" ]; then
+            if [ "$HAS_BREAKING" = "true" ]; then
               echo ''
               echo '## ⚠️ Breaking changes detected'
               echo ''
@@ -186,7 +212,7 @@ jobs:
           {
             echo 'PR_LABELS<<LABELS_EOF'
             echo 'automated'
-            if [ -n "$BREAKING" ]; then echo 'breaking-change'; fi
+            if [ "$HAS_BREAKING" = "true" ]; then echo 'breaking-change'; fi
             if [ "$NEEDS_RENAME" = "true" ]; then echo 'needs-rename'; fi
             echo 'LABELS_EOF'
           } >> "$GITHUB_ENV"
@@ -195,8 +221,8 @@ jobs:
         uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
         with:
           token: ${{ steps.app-token.outputs.token }}
-          commit-message: "fix(spec): update Mouser OpenAPI spec"
-          title: "fix(spec): update Mouser OpenAPI spec"
+          commit-message: ${{ env.PR_TITLE }}
+          title: ${{ env.PR_TITLE }}
           body: ${{ env.PR_BODY }}
           branch: update-openapi-spec
           delete-branch: true
