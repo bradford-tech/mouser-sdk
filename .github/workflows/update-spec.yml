@@ -18,6 +18,20 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      # Open the PR as bradfordbot[bot] rather than github-actions[bot].
+      # GitHub creates workflow runs for PRs pushed by github-actions[bot] but
+      # holds them until someone with write access approves. Pushes from an
+      # installed GitHub App aren't held, so `ci` starts on its own. Token is
+      # scoped to this repo and to the permissions create-pull-request needs.
+      - uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        id: app-token
+        with:
+          client-id: ${{ secrets.BRADFORDBOT_CLIENT_ID }}
+          private-key: ${{ secrets.BRADFORDBOT_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+          permission-metadata: read
+
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -180,6 +194,7 @@ jobs:
       - name: Create pull request
         uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
         with:
+          token: ${{ steps.app-token.outputs.token }}
           commit-message: "fix(spec): update Mouser OpenAPI spec"
           title: "fix(spec): update Mouser OpenAPI spec"
           body: ${{ env.PR_BODY }}
