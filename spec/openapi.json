@@ -3511,6 +3511,9 @@
           "LifecycleStatus": {
             "type": "string"
           },
+          "LifecycleDefinition": {
+            "type": "string"
+          },
           "Manufacturer": {
             "type": "string"
           },
