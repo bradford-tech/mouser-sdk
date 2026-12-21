@@ -529,6 +529,7 @@ export type MouserPart = {
   Category?: string;
   LeadTime?: string;
   LifecycleStatus?: string;
+  LifecycleDefinition?: string;
   Manufacturer?: string;
   ManufacturerPartNumber?: string;
   Min?: string;
@@ -731,6 +732,7 @@ export type MouserPartWritable = {
   Category?: string;
   LeadTime?: string;
   LifecycleStatus?: string;
+  LifecycleDefinition?: string;
   Manufacturer?: string;
   ManufacturerPartNumber?: string;
   Min?: string;
