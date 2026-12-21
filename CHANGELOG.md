@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.0.4](https://github.com/bradford-tech/mouser-sdk/compare/mouser-sdk-v0.0.3...mouser-sdk-v0.0.4) (2026-12-21)
+
+
+### Features
+
+* add LifecycleDefinition to search parts ([#19](https://github.com/bradford-tech/mouser-sdk/issues/19)) ([e905146](https://github.com/bradford-tech/mouser-sdk/commit/e9051467f5c53c3551d3fb4bd30d82b1ccd6b044))
+
 ## [0.0.3](https://github.com/bradford-tech/mouser-sdk/compare/mouser-sdk-v0.0.2...mouser-sdk-v0.0.3) (2026-11-08)
 
 
